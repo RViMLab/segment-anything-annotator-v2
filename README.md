@@ -152,6 +152,34 @@ does not migrate them. Mapping JSON files use this format:
 {"version": 1, "classes": [{"group_id": 0, "label": "background"}, {"group_id": 3, "label": "forceps"}]}
 ```
 
+## Convert JSON annotations to PNG masks
+
+Run the standalone converter with a folder containing video subfolders with
+`json` directories, a single video folder, or a folder containing annotation JSONs:
+
+```powershell
+python convert_json_png.py "C:\path\to\Labels"
+python convert_json_png.py "C:\path\to\Labels" --draw-order "1,7,3"
+python convert_json_png.py "C:\path\to\Labels" --interactive
+```
+
+By default, polygons follow each JSON file's saved order: **later polygons win
+overlaps**. No class names or dataset-specific priorities are assumed.
+`--draw-order` lists numeric `group_id` values **from bottom to top** (in the
+example, class 3 covers class 7, which covers class 1). Omitted classes are drawn
+first, in JSON order. Polygons within one class keep their saved order.
+`--interactive` displays the class IDs and labels found in the input files and
+prompts for the same comma-separated order; Enter keeps JSON order.
+
+Outputs are `masks/<frame>.png` (8-bit class IDs) and
+`vis_mask/<frame>.png` (consistent generated colours) beside the `json` directory,
+or inside the input folder for directly supplied JSONs. Input JSONs are unchanged;
+existing output PNGs with the same names are replaced. IDs must be integers from
+0 to 255; pixel values equal `group_id`, and unannotated pixels are 0, so class 0
+shares the background value. Missing/invalid IDs and non-polygon shapes produce
+an error. Polygon parts are filled independently, preserving holes represented
+by separate filled parts. Pillow is the only required Python package.
+
 ## SAM checkpoints
 
 Click **Load SAM** to download the selected checkpoint automatically. The
