@@ -1035,6 +1035,12 @@ system libraries supplied by your Linux distribution.
 
 ## Tests
 
+The `tests/` folder contains automated regression tests and is maintained with
+the application source. The `scripts/` folder contains reproducible development
+tools: building the app icons and generating synthetic image, NIfTI and DICOM
+test data. Keep these tools in version control; their generated datasets,
+annotation outputs, PNG masks, local configuration and caches are ignored.
+
 Run the complete automated test suite from the repository root:
 
 ```bash

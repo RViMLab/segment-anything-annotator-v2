@@ -11,6 +11,9 @@ STCN/
 
 # Virtual environment folders
 .venv/
+/annotator_env/
+/venv/
+/env/
 
 # Local backups
 backup/
@@ -50,3 +53,26 @@ Thumbs.db
 
 # Local review-session outputs (keep the review/ source package tracked)
 /review_*/
+
+# Generated PNG masks and colour previews
+masks/
+vis_mask/
+
+# Local dataset configuration and logo drafts
+/category_mapping_retina.json
+/iconredesigndraft*.png
+
+# Legacy demo animation (keep a local copy)
+/demo_jntm.gif
+
+# Test, coverage, and packaging output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/coverage.xml
+/build/
+/dist/
+*.egg-info/
